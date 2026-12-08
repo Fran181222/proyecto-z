@@ -25,7 +25,7 @@
 
 .tableWrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); }
 .table { width: 100%; min-width: 640px; border-collapse: collapse; }
-.table th, .table td { padding: 0.8rem 0.9rem; text-align: left; vertical-align: middle; border-bottom: 1px solid rgba(77, 0, 17, 0.08); font-size: 0.88rem; }
+.table th, .table td { padding: 0.8rem 0.9rem; text-align: left; vertical-align: middle; border-bottom: 1px solid rgba(var(--wine-rgb), 0.08); font-size: 0.88rem; }
 .table tbody tr:last-child td { border-bottom: none; }
 .table th { color: var(--muted); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; }
 .table tbody tr:hover td { background: rgba(255, 255, 255, 0.5); }
@@ -35,13 +35,13 @@
 .price { font-weight: 600; color: var(--wine); white-space: nowrap; }
 .comment { max-width: 280px; }
 
-.badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.74rem; font-weight: 600; background: rgba(189, 120, 128, 0.16); color: var(--wine); }
-.badgeGray { background: rgba(77, 0, 17, 0.06); color: var(--muted); }
+.badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.74rem; font-weight: 600; background: rgba(var(--rose-rgb), 0.16); color: var(--wine); }
+.badgeGray { background: rgba(var(--wine-rgb), 0.06); color: var(--muted); }
 .badgeOk { background: rgba(31, 111, 69, 0.1); color: #1f6f45; }
 .badgeOff { background: rgba(163, 45, 64, 0.1); color: #a32d40; }
 .tags { display: flex; gap: 0.3rem; flex-wrap: wrap; }
 .stars { color: var(--yellow); letter-spacing: 1px; }
-.starsOff { color: rgba(77, 0, 17, 0.15); }
+.starsOff { color: rgba(var(--wine-rgb), 0.15); }
 
 .bar { display: flex; align-items: center; gap: 0.5rem; }
 .barTrack { width: 80px; height: 4px; border-radius: 2px; background: var(--line); }
@@ -115,7 +115,7 @@
 
 /* Selector de productos del set */
 .picker { max-height: 280px; overflow-y: auto; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-strong); }
-.pickerItem { display: flex; align-items: center; gap: 0.7rem; padding: 0.5rem 0.75rem; border-bottom: 1px solid rgba(77, 0, 17, 0.06); cursor: pointer; }
+.pickerItem { display: flex; align-items: center; gap: 0.7rem; padding: 0.5rem 0.75rem; border-bottom: 1px solid rgba(var(--wine-rgb), 0.06); cursor: pointer; }
 .pickerItem:last-child { border-bottom: 0; }
 .pickerItem:hover { background: rgba(255, 255, 255, 0.7); }
 .shell .pickerItem input { width: auto; }

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import ProductGallery from "@/components/product/ProductGallery";
 import ProductPurchaseActions from "@/components/product/ProductPurchaseActions";
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }) {
 
   return {
     title: product
-      ? `Malibu Joyeria - ${product.name}`
+      ? `${product.name} — Malibu Joyería`
       : "Malibu Joyeria - Producto",
     description: product?.desc || "Detalle de producto Malibu Joyeria.",
   };
@@ -33,12 +34,25 @@ export default async function ProductDetailPage({ params }) {
   }
 
   const relatedProducts = await getRelatedProducts(product);
-  const displayPrice = product.pricesBySize
-    ? Object.values(product.pricesBySize)[1] || product.price
-    : product.price;
   const composition = product.tags?.includes("dorado")
-    ? "Aleacion de metales con terminacion dorada pulida."
+    ? "Aleación de metales con terminación dorada pulida."
     : "Materiales seleccionados y terminaciones de bijouterie premium.";
+
+  const detailSections = [
+    { title: "Descripción", content: <p>{product.desc}</p> },
+    { title: "Composición", content: <p>{composition}</p> },
+    {
+      title: "Cuidados",
+      content: (
+        <ul>
+          <li>Evitar el contacto frecuente con líquidos.</li>
+          <li>Aplicar perfumes y cremas antes de usar la pieza.</li>
+          <li>Guardar en un lugar seco y separado.</li>
+        </ul>
+      ),
+    },
+    { title: "Envío", content: <p>Envíos premium en toda Argentina y packaging de regalo.</p> },
+  ];
 
   return (
     <main className="product-detail-page">
@@ -46,73 +60,38 @@ export default async function ProductDetailPage({ params }) {
         <div className="container">
           <div className="product-detail-grid">
             <div className="product-detail-media">
-              <ProductGallery images={product.images} />
+              <ProductGallery images={product.images} transitionName={`product-${product.id}`} />
             </div>
 
             <div className="product-detail-info">
               <nav className="detail-breadcrumb" aria-label="Ruta del producto">
-                <span>Inicio</span>
-                <span>{product.collection}</span>
-                <span>{product.category}</span>
-                <strong>{product.name}</strong>
+                <Link href="/">Inicio</Link>
+                <Link href="/productos">Productos</Link>
+                <strong>{product.category}</strong>
               </nav>
 
-              <span className="mini-label">{product.category}</span>
               <h1>{product.name}</h1>
-              <strong className="detail-price">
-                ${displayPrice.toLocaleString("es-AR")}
-              </strong>
-              <p className="detail-tax-note">Precio sin impuestos</p>
-              <p className="section-copy">{product.desc}</p>
 
               <ProductPurchaseActions product={product} />
 
-              <div className="detail-copy-stack">
-                <section>
-                  <h2>Descripcion</h2>
-                  <p>{product.desc}</p>
-                </section>
+              {/* Desktop: toda la información a la vista */}
+              <div className="detail-info-sections">
+                {detailSections.map((section) => (
+                  <section key={section.title} className="detail-info-item">
+                    <h2>{section.title}</h2>
+                    {section.content}
+                  </section>
+                ))}
+              </div>
 
-                <section>
-                  <h2>Composicion</h2>
-                  <p>{composition}</p>
-                </section>
-
-                <section>
-                  <h2>Cuidados del producto</h2>
-                  <ul>
-                    <li>
-                      <i className="bi bi-droplet"></i>
-                      Evitar el contacto frecuente con liquidos.
-                    </li>
-                    <li>
-                      <i className="bi bi-stars"></i>
-                      Aplicar perfumes y cremas antes de usar la pieza.
-                    </li>
-                    <li>
-                      <i className="bi bi-box-seam"></i>
-                      Guardar en un lugar seco, cerrado y separado.
-                    </li>
-                  </ul>
-                </section>
-
-                <p className="detail-photo-note">
-                  Las fotos son ilustrativas. Los tonos, medidas y brillos
-                  pueden variar levemente por luz, pantalla y produccion
-                  artesanal.
-                </p>
-
-                <div className="detail-socials" aria-label="Compartir">
-                  <a href="#" aria-label="Compartir en Facebook">
-                    <i className="fa-brands fa-facebook-f"></i>
-                  </a>
-                  <a href="#" aria-label="Compartir en X">
-                    <i className="fa-brands fa-x-twitter"></i>
-                  </a>
-                  <a href="#" aria-label="Compartir en Pinterest">
-                    <i className="fa-brands fa-pinterest-p"></i>
-                  </a>
-                </div>
+              {/* Celular: secciones plegables con "+" para no alargar la página */}
+              <div className="detail-accordion">
+                {detailSections.map((section) => (
+                  <details key={section.title}>
+                    <summary>{section.title}</summary>
+                    {section.content}
+                  </details>
+                ))}
               </div>
             </div>
           </div>

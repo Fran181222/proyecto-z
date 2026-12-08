@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { ViewTransition } from "react";
 
 export default function RelatedProducts({ products }) {
   if (!products || products.length === 0) return null;
@@ -22,12 +23,14 @@ export default function RelatedProducts({ products }) {
                 style={{ cursor: "pointer" }}
               >
                 <div className="jewel-media">
-                  <Image
-                    src={product.images[0].src}
-                    alt={product.name}
-                    fill
-                    sizes="(max-width: 768px) 50vw, 25vw"
-                  />
+                  <ViewTransition name={`product-${product.id}`} share="morph">
+                    <Image
+                      src={product.images[0].src}
+                      alt={product.name}
+                      fill
+                      sizes="(max-width: 768px) 50vw, 25vw"
+                    />
+                  </ViewTransition>
                 </div>
                 <div className="jewel-meta">
                   <span className="mini-label">{product.category}</span>

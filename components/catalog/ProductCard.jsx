@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { ViewTransition } from "react";
 import { useCart } from "@/context/CartContext";
 
 export default function ProductCard({ product }) {
@@ -10,13 +11,15 @@ export default function ProductCard({ product }) {
   return (
     <article className="jewel-card">
       <div className="jewel-media">
-        <Link href={`/productos/${product.id}`}>
-        <Image
-            src={product.images[0].src}
-            alt={product.name}
-            fill
-            sizes="(max-width: 576px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          />
+        <Link href={`/productos/${product.id}`} className="jewel-media-link">
+          <ViewTransition name={`product-${product.id}`} share="morph">
+            <Image
+              src={product.images[0].src}
+              alt={product.name}
+              fill
+              sizes="(max-width: 576px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            />
+          </ViewTransition>
         </Link>
         <button
           className="card-cart-btn"

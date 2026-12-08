@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { ViewTransition } from "react";
 import { useCart } from "@/context/CartContext";
 
 export default function JewelCards({ products }) {
@@ -13,11 +14,11 @@ export default function JewelCards({ products }) {
         <div className="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4">
           <div>
             <p className="section-tag">Selecciones destacadas</p>
-            <h2 className="section-title">Las piezas mas elegidas</h2>
+            <h2 className="section-title">Las piezas más elegidas</h2>
           </div>
-          <p className="section-copy mb-0">
-            Cada pieza responde con profundidad, zoom suave y una jerarquia visual limpia.
-          </p>
+          <Link href="/productos" className="btn-mali btn-outline-mali">
+            Ver catálogo <i className="fa-solid fa-arrow-right"></i>
+          </Link>
         </div>
 
         <div className="row g-4">
@@ -25,12 +26,16 @@ export default function JewelCards({ products }) {
             <div className="col-12 col-md-6 col-xl-3" key={product.id}>
               <article className="jewel-card">
                 <div className="jewel-media">
-                  <Image
-                    src={product.images[0].src}
-                    alt={product.name}
-                    fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
-                  />
+                  <Link href={`/productos/${product.id}`} className="jewel-media-link">
+                    <ViewTransition name={`product-${product.id}`} share="morph">
+                      <Image
+                        src={product.images[0].src}
+                        alt={product.name}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                      />
+                    </ViewTransition>
+                  </Link>
                   <button
                     onClick={() => addItem(product)}
                     aria-label={`Agregar ${product.name} al carrito`}
@@ -43,14 +48,14 @@ export default function JewelCards({ products }) {
                 <div className="jewel-meta">
                   <span className="mini-label">{product.category}</span>
                   <h4 className="mt-3">{product.name}</h4>
-                  <p className="text-secondary">{product.desc}</p>
+                  <p>{product.desc}</p>
                   <div className="price-row">
                     <strong>${product.price.toLocaleString("es-AR")}</strong>
                     <Link
                       href={`/productos/${product.id}`}
                       className="btn-mali btn-outline-mali"
                     >
-                      Ver mas
+                      Ver más
                     </Link>
                   </div>
                 </div>

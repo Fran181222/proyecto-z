@@ -11,6 +11,11 @@ const securityHeaders = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  experimental: {
+    // Navegaciones animadas con la View Transitions API (fundido de página y
+    // "morph" de la foto de la tarjeta a la galería del producto).
+    viewTransition: true,
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     // Cache largo en el optimizador: las imágenes del catálogo llevan un uuid único en el nombre.

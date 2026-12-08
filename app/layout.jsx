@@ -1,7 +1,8 @@
 import "bootstrap/dist/css/bootstrap.min.css";
 import "@fortawesome/fontawesome-free/css/all.min.css";
 import "@/app/globals.css";
-import { Cormorant_Garamond, Poppins, Ribeye } from "next/font/google";
+import { ViewTransition } from "react";
+import { Cormorant_Garamond, Italiana, Poppins, Ribeye } from "next/font/google";
 import BootstrapClient from "@/components/BootstrapClient";
 import { CartProvider } from "@/context/CartContext";
 import { AuthProvider } from "@/context/AuthContext";
@@ -28,6 +29,13 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
   variable: "--font-cormorant",
 });
+// Fuente en prueba para el logo: fina, de alto contraste y moderna.
+const italiana = Italiana({
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+  variable: "--font-italiana",
+});
 const ribeye = Ribeye({
   subsets: ["latin"],
   weight: "400",
@@ -42,7 +50,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="es" className={`${poppins.variable} ${cormorant.variable} ${ribeye.variable}`}>
+    <html lang="es" className={`${poppins.variable} ${cormorant.variable} ${ribeye.variable} ${italiana.variable}`}>
       <body>
         <AuthProvider>
           <CartProvider>
@@ -51,7 +59,7 @@ export default function RootLayout({ children }) {
               <Topbar />
               <Navbar />
             </HideOnAdmin>
-            {children}
+            <ViewTransition default="page-swap">{children}</ViewTransition>
             <HideOnAdmin>
               <Footer />
               <FloatingContactButton />

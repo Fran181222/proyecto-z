@@ -13,9 +13,6 @@ export default function CollectionTowers() {
             </p>
             <h2 className="section-title">Explorá nuestras líneas</h2>
           </div>
-          <p className="section-copy mb-0">
-            Tres mundos distintos, una misma calidad Malibu.
-          </p>
         </div>
 
         <div className="row g-4">
